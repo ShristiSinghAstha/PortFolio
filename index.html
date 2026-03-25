@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Software Developer</title>
+    <meta name="description" content="A modern developer portfolio highlighting C++, Backend, and DSA skills.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Devicon for colorful icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+   
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <canvas id="particleCanvas"></canvas>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                &lt;SSA/&gt;
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="#skills" class="nav-link"><span></span> Skills</a></li>
+                <li><a href="#projects" class="nav-link"><span></span> Projects</a></li>
+                <li><a href="#training" class="nav-link"><span></span> Training</a></li>
+                <li><a href="#contact" class="nav-link btn-outline">Contact Me</a></li>
+                <li>
+                    <a href="assets/resume.png"
+                       download="Shristi_Singh_Astha_Resume.png"
+                       class="btn-resume"
+                       aria-label="Download Resume"
+                       title="Download Resume">
+                        <i class="fas fa-download"></i>
+                        <span>Resume</span>
+                    </a>
+                </li>
+            </ul>
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container hero-grid fade-in">
+                <div class="hero-text">
+                    <p class="greeting">Hi, my name is</p>
+                    <h1 class="name gradient-text">Shristi Singh Astha</h1>
+                    <h2 class="title">Full Stack Developer</h2>
+                  
+                    <p class="hero-desc text-gray">
+                        Building scalable web applications and turning ideas into real products. Passionate about clean code, modern tech, and solving real-world problems.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary" style="border-radius: 30px; padding: 0.75rem 2rem;">
+                            Contact Me
+                        </a>
+                        <a href="#projects" class="btn btn-secondary" style="border-radius: 30px; padding: 0.75rem 2rem;">
+                            <i class="fas fa-code"></i> Projects
+                        </a>
+                        <a href="assets/resume.png" 
+                           id="downloadCvBtn" 
+                           download="Shristi_Singh_Astha_Resume.png"
+                           class="btn btn-secondary btn-resume" 
+                           style="border-radius: 30px; padding: 0.75rem 2rem;">
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="about-image-wrapper">
+                        <div class="about-image-frame">
+                            <img src="profile.jpg" alt="Profile Picture" class="profile-img" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Skills / Tech Stack -->
+        <section id="skills" class="skills section">
+            <div class="container fade-up">
+                <h2 class="section-title">
+                    Skills & Tech Stack
+                </h2>
+
+                <div class="skills-grid">
+                    <!-- Programming Languages -->
+                    <div class="skills-category card glass">
+                        <h3 class="gradient-text"><i class="fas fa-code"></i> Programming</h3>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <i class="devicon-cplusplus-plain colored"></i>
+                                <span>C++ / C</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-java-plain colored"></i>
+                                <span>Java</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-javascript-plain colored"></i>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-php-plain colored"></i>
+                                <span>PHP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frameworks / Libraries -->
+                    <div class="skills-category card glass">
+                        <h3 class="gradient-text"><i class="fas fa-layer-group"></i> Frameworks</h3>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <i class="devicon-react-original colored"></i>
+                                <span>React.js</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-nodejs-plain colored"></i>
+                                <span>Node.js</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-tailwindcss-plain colored"></i>
+                                <span>Tailwind CSS</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-html5-plain colored"></i>
+                                <span>HTML5 / CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Platforms -->
+                    <div class="skills-category card glass">
+                        <h3 class="gradient-text"><i class="fas fa-tools"></i> Tools</h3>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <i class="devicon-git-plain colored"></i>
+                                <span>Git</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-github-original"></i>
+                                <span>GitHub</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-mysql-plain colored"></i>
+                                <span>MySQL</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="devicon-mongodb-plain colored"></i>
+                                <span>MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects -->
+        <section id="projects" class="projects section">
+            <div class="container fade-up">
+                <h2 class="section-title">
+                    Featured Projects
+                </h2>
+
+                <div class="project-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card card glass">
+                        <div class="project-img">
+                            <img src="assets/Attendance-Management-copy.webp" alt="EduPresence">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-links">
+                                <span class="text-sm text-gray" style="margin-right: auto; padding-top: 5px;">Feb '26 — Mar '26</span>
+                                <a href="https://github.com/ShristiSinghAstha/EduPresence" target="_blank" aria-label="GitHub Link"><i class="fab fa-github"></i></a>
+                            </div>
+                            <h3 class="project-title">EduPresence</h3>
+                            <p class="highlight text-sm mb-2" style="margin-top: -10px;">Attendance Management System</p>
+                            <p class="project-desc text-gray text-sm">Digital attendance platform replacing manual tracking for accurate records. Features role-based authentication and automated workflows, improving transparency via percentage analytics and report generation.</p>
+                            <ul class="project-tech">
+                                <li>React.js</li>
+                                <li>Node.js</li>
+                                <li>MongoDB</li>
+                                <li>REST APIs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card card glass">
+                        <div class="project-img">
+                            <img src="assets/ecourtflow.jpg" alt="e-CourtFlow">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-links">
+                                <span class="text-sm text-gray" style="margin-right: auto; padding-top: 5px;">Jan '26</span>
+                                <a href="https://github.com/ShristiSinghAstha/e-CourtFlow" target="_blank" aria-label="GitHub Link"><i class="fab fa-github"></i></a>
+                            </div>
+                            <h3 class="project-title">e-CourtFlow</h3>
+                            <p class="highlight text-sm mb-2" style="margin-top: -10px;">Judiciary Management System</p>
+                            <p class="project-desc text-gray text-sm">Developed a judiciary management platform to streamline case flow management for judges and lawyers. Implemented role-based access control, real-time tracking, and organized case history for enhanced legal workflows.</p>
+                            <ul class="project-tech">
+                                <li>React.js</li>
+                                <li>TypeScript</li>
+                                <li>Tailwind CSS</li>
+                                <li>Node.js</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card card glass">
+                        <div class="project-img">
+                            <img src="assets/payroll.jpg" alt="PayrollPro System">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-links">
+                                <span class="text-sm text-gray" style="margin-right: auto; padding-top: 5px;">Oct '25 — Nov '25</span>
+                                <a href="https://github.com/ShristiSinghAstha/PayrollProSystem" target="_blank" aria-label="GitHub Link"><i class="fab fa-github"></i></a>
+                            </div>
+                            <h3 class="project-title">PayrollPro System</h3>
+                            <p class="highlight text-sm mb-2" style="margin-top: -10px;">Payment Management Platform</p>
+                            <p class="project-desc text-gray text-sm">Automates employee records, salary computation, and leave tracking. Delivered a scalable system with complete audit trails, improving accuracy and operational efficiency via analytical dashboards.</p>
+                            <ul class="project-tech">
+                                <li>Node.js</li>
+                                <li>React.js</li>
+                                <li>MongoDB</li>
+                                <li>Socket.io</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Professional Training Section -->
+        <section id="training" class="training section">
+            <div class="container fade-up">
+                <h2 class="section-title">Professional Training</h2>
+                
+                <div class="training-container">
+                    <!-- Training 1: Full Stack -->
+                    <div class="training-card card glass certificate-card" data-pdf="assets/internship-certificate.png">
+                        <div class="training-left">
+                            <div class="training-img-wrapper">
+                                <img src="assets/internship-certificate.png" alt="Full Stack Training">
+                            </div>
+                        </div>
+                        <div class="training-right">
+                            <span class="card-badge">Professional Training</span>
+                            <h3 class="training-title">Full Stack Web Development</h3>
+                            <h4 class="card-subtitle">Building Scalable Web Applications</h4>
+                            <div class="training-meta">
+                                <div class="platform">
+                                    <i class="fas fa-building"></i>
+                                    <span>InternsElite</span>
+                                </div>
+                                <div class="date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>Jul '25 — Sep '25</span>
+                                </div>
+                            </div>
+                            <ul class="training-bullet-list">
+                                <li>Successfully completed an intensive internship, gaining hands-on experience in building scalable and responsive web applications.</li>
+                                <li>Developed multiple real-world projects using the MERN stack along with PHP and MySQL, strengthening both frontend and backend skills.</li>
+                                <li>Designed and implemented interactive user interfaces with modern technologies, ensuring responsiveness and performance optimization.</li>
+                                <li>Built and integrated RESTful APIs, enabling seamless communication between frontend and backend systems.</li>
+                            </ul>
+                            <button class="btn-view-cert">
+                                <i class="fas fa-external-link-alt"></i>
+                                <span>View Certificate</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Training 2: DSA -->
+                    <div class="training-card card glass certificate-card" data-pdf="assets/cipher-schools-certificate.png">
+                        <div class="training-left">
+                            <div class="training-img-wrapper">
+                                <img src="assets/cipher-schools-certificate.png" alt="DSA Training">
+                            </div>
+                        </div>
+                        <div class="training-right">
+                            <span class="card-badge">Professional Training</span>
+                            <h3 class="training-title">DSA using Java</h3>
+                            <h4 class="card-subtitle">Algorithmic Problem Solving & Optimization</h4>
+                            <div class="training-meta">
+                                <div class="platform">
+                                    <i class="fas fa-building"></i>
+                                    <span>CipherSchools</span>
+                                </div>
+                                <div class="date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>Jun '25 — Jul '25</span>
+                                </div>
+                            </div>
+                            <ul class="training-bullet-list">
+                                <li>Developed a strong foundation in core data structures and algorithms, including trees, graphs, and advanced sorting/searching techniques.</li>
+                                <li>Practiced extensive problem-solving by solving 200+ coding challenges, improving logical thinking and optimization skills.</li>
+                                <li>Strengthened understanding of OOP concepts in Java, including encapsulation, inheritance, and polymorphism.</li>
+                                <li>Focused on analyzing time and space complexity to write efficient, production-grade code.</li>
+                            </ul>
+                            <button class="btn-view-cert">
+                                <i class="fas fa-external-link-alt"></i>
+                                <span>View Certificate</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Coding Profiles & 6. Education / 7. Achievements -->
+        <section id="experience" class="custom-section section">
+            <div class="container fade-up">
+                <h2 class="section-title">
+                    Milestones & Profiles
+                </h2>
+
+                <!-- Row 1: Full width profiles -->
+                <div class="meta-card card glass mb-4 w-full">
+                    <h3><i class="fas fa-code-branch text-purple"></i> Competitive Profiles</h3>
+                    <div class="profiles-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                        <a href="https://www.linkedin.com/in/shristi-singh-astha-44a04028b/" target="_blank" class="profile-link linkedin">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                            <span class="stat text-gray">Connect</span>
+                        </a>
+                        <a href="https://github.com/ShristiSinghAstha" target="_blank" class="profile-link github">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                            <span class="stat text-gray"> 17 Repositories</span>
+                        </a>
+                        <div class="profile-link codechef">
+                            <i class="fab fa-hackerrank"></i>
+                            <span>HackerRank</span>
+                            <span class="stat text-gray">4-Star in Python & Java</span>
+                        </div>
+                        <a href="https://leetcode.com/u/shristisinghastha/" target="_blank" rel="noopener noreferrer" class="profile-link leetcode">
+                            <i class="fas fa-code"></i>
+                            <span>LeetCode</span>
+                            <span class="stat text-gray">Solved 200+ Questions</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Row 2: Split columns -->
+                <div class="meta-grid">
+                    <!-- Left Column -->
+                    <div class="meta-column">
+                        <div class="meta-card card glass">
+                            <h3><i class="fas fa-graduation-cap text-gold"></i> Academic Journey</h3>
+                            
+                            <!-- Education -->
+                            <div class="timeline-item mb-8">
+                                <div class="timeline-header">
+                                    <h4>B.Tech in Computer Science</h4>
+                                    <span class="date highlight text-sm">Aug '23 — Present</span>
+                                </div>
+                                <p class="text-gray subtitle">Lovely Professional University (LPU), Punjab</p>
+                                <!-- <p class="text-sm text-cyan mt-1">CGPA: 7.5</p> -->
+                            </div>
+
+                            <!-- Training 1 -->
+                            <div class="timeline-item mb-4">
+                                <div class="timeline-header">
+                                    <h4 class="text-sm">Full Stack Web Dev (InternsElite)</h4>
+                                    <span class="date highlight text-sm">Jul '25 — Sep '25</span>
+                                </div>
+                                <p class="text-gray text-sm mt-2">Built multiple full-stack projects using MERN, PHP & MySQL.</p>
+                            </div>
+
+                            <!-- Training 2 -->
+                            <div class="timeline-item">
+                                <div class="timeline-header">
+                                    <h4 class="text-sm">DSA using JAVA (CipherSchools)</h4>
+                                    <span class="date highlight text-sm">Jun '25 — Jul '25</span>
+                                </div>
+                                <p class="text-gray text-sm mt-2">Mastered core data structures, algorithms, and OOP concepts in Java.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="meta-column">
+                        <div class="meta-card card glass">
+                            <h3><i class="fas fa-medal text-cyan"></i> Technical Achievements & Highlights</h3>
+                            <p class="text-gray text-sm mb-4">A snapshot of my competitive coding milestones and technical training certifications.</p>
+                            
+                            <div class="highlight-stats">
+                                
+                                <div class="stat-item">
+                                    <span class="stat-num text-purple">200+</span>
+                                    <span class="stat-label">Java Challenges Solved</span>
+                                    <span class="stat-label">LeetCode and GFG</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-num text-gold">Finalist</span>
+                                    <span class="stat-label">Runner-up</span>
+                                    <span class="stat-label">GFG&Inferno Hackathon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Certificates & Achievements (NEW) -->
+        <section id="certificates" class="certificates section">
+            <div class="container fade-up">
+                <h2 class="section-title">
+                    Certificates & Achievements
+                </h2>
+
+                <div class="certificates-grid">
+                    <!-- Certificate 1: Apps & Solutions -->
+                    <div class="certificate-card card glass" data-pdf="assets/infosys-certificate2.png">
+                        <div class="certificate-img">
+                            <img src="assets/infosys-certificate2.png" alt="Apps & Solutions">
+                            <div class="img-overlay"><i class="fas fa-external-link-alt"></i></div>
+                        </div>
+                        <div class="certificate-content">
+                            <h3 class="certificate-title">Apps & Solutions with NO-Code Tools</h3>
+                            <div class="certificate-platform">
+                                <i class="fas fa-certificate"></i>
+                                <span>Generative AI Tools</span>
+                            </div>
+                            <div class="certificate-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Aug '25</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 2: Cloud Computing -->
+                    <div class="certificate-card card glass" data-pdf="assets/cloud-computing-nptel.png">
+                        <div class="certificate-img">
+                            <img src="assets/cloud-computing-nptel.png" alt="Cloud Computing">
+                            <div class="img-overlay"><i class="fas fa-external-link-alt"></i></div>
+                        </div>
+                        <div class="certificate-content">
+                            <h3 class="certificate-title">Cloud Computing (NPTEL)</h3>
+                            <div class="certificate-platform">
+                                <i class="fas fa-certificate"></i>
+                                <span>Swayam / IIT Kharagpur</span>
+                            </div>
+                            <div class="certificate-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Apr '25</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 3: Generative AI Tools -->
+                    <div class="certificate-card card glass" data-pdf="assets/infosys-certificate4.png">
+                        <div class="certificate-img">
+                            <img src="assets/infosys-certificate4.png" alt="Generative AI tools">
+                            <div class="img-overlay"><i class="fas fa-external-link-alt"></i></div>
+                        </div>
+                        <div class="certificate-content">
+                            <h3 class="certificate-title">Generative AI Tools</h3>
+                            <div class="certificate-platform">
+                                <i class="fas fa-certificate"></i>
+                                <span>Infosys Springboard</span>
+                            </div>
+                            <div class="certificate-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Aug '25</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 4: LaTeX & Mendeley -->
+                    <div class="certificate-card card glass" data-pdf="assets/latex-certificate.jpeg">
+                        <div class="certificate-img">
+                            <img src="assets/latex-certificate.jpeg" alt="LaTeX Certificate">
+                            <div class="img-overlay"><i class="fas fa-external-link-alt"></i></div>
+                        </div>
+                        <div class="certificate-content">
+                            <h3 class="certificate-title">LaTeX & Mendeley</h3>
+                            <div class="certificate-platform">
+                                <i class="fas fa-certificate"></i>
+                                <span>Researcher's Toolkit</span>
+                            </div>
+                            <div class="certificate-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Mar '24</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact" class="contact section">
+            <div class="container fade-up">
+                <div class="contact-two-col">
+                    <!-- Left Column: Info & Cards -->
+                    <div class="contact-left">
+                        <h2 class="section-title">
+                            Contact Me
+                        </h2>
+                        <p class="text-gray mb-8">
+                            I'm actively looking for internship and full-time opportunities in Web Development. If you think we could work together, I'd love to hear from you.
+                        </p>
+
+                        <div class="contact-info-list">
+                            <!-- Email Card -->
+                            <a href="mailto:shristisinghastha@gmail.com" class="contact-card-alt glass">
+                                <div class="icon-box email-box">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <span class="contact-text-alt">shristisinghastha@gmail.com</span>
+                            </a>
+
+                            <!-- Phone Card -->
+                            <a href="tel:+919334872385" class="contact-card-alt glass">
+                                <div class="icon-box phone-box">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <span class="contact-text-alt">+91-9334872385</span>
+                            </a>
+
+                            <!-- LinkedIn Card -->
+                            <a href="https://www.linkedin.com/in/shristi-singh-astha-44a04028b/" target="_blank" class="contact-card-alt glass">
+                                <div class="icon-box linkedin-box">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </div>
+                                <span class="contact-text-alt">linkedin.com/in/shristi-singh-astha</span>
+                            </a>
+
+                            <!-- GitHub Card -->
+                            <a href="https://github.com/ShristiSinghAstha" target="_blank" class="contact-card-alt glass">
+                                <div class="icon-box github-box">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <span class="contact-text-alt">github.com/ShristiSinghAstha</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Contact Form -->
+                    <div class="contact-right">
+                        <form class="contact-form-v2 card glass" id="contactForm" action="https://formsubmit.co/sristi1501@gmail.com" method="POST">
+                            <input type="hidden" name="_subject" value="New Portfolio Message!">
+                            
+                            <div class="form-group-v2">
+                                <label>Your Name</label>
+                                <input type="text" name="name" placeholder="e.g. John Smith" required>
+                            </div>
+                            
+                            <div class="form-group-v2">
+                                <label>Email Address</label>
+                                <input type="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                            
+                            <div class="form-group-v2">
+                                <label>Subject</label>
+                                <input type="text" name="subject" placeholder="Let's work together!">
+                            </div>
+                            
+                            <div class="form-group-v2">
+                                <label>Message</label>
+                                <textarea name="message" placeholder="Tell me about your project or opportunity..." rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-send-message">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center text-gray">
+            <p>Designed & Built by Shristi Singh Astha</p>
+            <p class="text-sm mt-2"><i class="fas fa-terminal highlight"></i> Modeled with modern web technologies</p>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+    <script src="particles.js"></script>
+</body>
+</html>
